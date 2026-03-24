@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dé des Défis Ridicules - Mobile Friendly</title>
+<style>
+    body { font-family: Arial; text-align: center; background: #f9f9f9; padding: 10px; }
+    h1 { color: #2e8b57; margin-top: 20px; font-size: 24px; }
+    #de { width: 80px; height: 80px; line-height: 80px; font-size: 40px; margin: 20px auto; cursor: pointer; background: #ffeb3b; border-radius: 15px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+    #de:hover { transform: scale(1.1); }
+    #joueur { font-size: 20px; color: #333; margin-top: 10px; }
+    #defi { margin-top: 15px; font-size: 16px; font-weight: bold; color: #444; min-height: 40px; padding: 0 5px; }
+    input { padding: 8px; font-size: 14px; margin: 5px 0; width: 80%; border-radius: 5px; border: 1px solid #ccc; max-width: 300px; }
+    button { padding: 10px 15px; font-size: 16px; border-radius: 5px; border: none; background: #2e8b57; color: white; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #246b45; }
+    
+    @media (max-width: 480px) {
+        h1 { font-size: 20px; }
+        #de { width: 60px; height: 60px; line-height: 60px; font-size: 30px; }
+        #joueur { font-size: 18px; }
+        #defi { font-size: 14px; }
+        input { font-size: 13px; }
+    }
+</style>
+</head>
+<body>
+<h1>Dé des Défis Ridicules</h1>
+
+<label>Prénoms des joueurs (séparés par des virgules) :</label><br>
+<input type="text" id="joueursInput" placeholder="Ex: Andrea,Ruth,Junior">
+<br>
+<button id="startBtn">Commencer le jeu</button>
+
+<div id="de">🎲</div>
+<div id="joueur"></div>
+<div id="defi"></div>
+
+<script>
+const defis = [
+"Mime une action rigolote !","Parle avec un accent bizarre pendant 30 sec !","Complimente quelqu'un de façon absurde !","Chante une phrase de chanson en remplaçant les mots !","Fais un mini dessin en 10 secondes !","Devine ce que l'autre joueur fait avec les yeux fermés !",
+"Fais une grimace la plus drôle possible !","Invente un nouveau mot et explique sa signification !","Fais semblant de parler à un extraterrestre !","Imite le cri d'un animal choisi par un autre joueur !",
+"Raconte une blague nulle mais drôle !","Tourne sur toi-même 3 fois et mime une star !","Fais une pose de super-héros et prends une photo !","Fais une danse bizarre pendant 10 secondes !","Fais semblant de téléphoner à une célébrité !","Fais un compliment à toi-même de façon exagérée !",
+"Mime que tu es un robot pendant 15 secondes !","Fais un bruit d'animal chaque fois que tu parles pendant 20 sec !","Raconte une histoire courte avec seulement 3 mots par phrase !","Imite quelqu'un que tu connais dans la pièce !",
+"Fais semblant de marcher sur la Lune !","Chante une chanson connue mais avec un accent ridicule !","Fais un cri dramatique comme dans un film d'action !","Fais semblant de tomber et dramatise !","Invente un nouveau sport et explique les règles !",
+"Fais une imitation d'un personnage de dessin animé !","Fais un compliment drôle à un autre joueur !","Mime un super-héros en action !","Fais semblant de parler à un animal imaginaire !","Fais une danse de la victoire exagérée !",
+"Invente un bruit bizarre pour chaque pas que tu fais !","Fais semblant d'être un magicien et fais un 'tour' invisible !","Raconte une blague courte mais avec une voix étrange !","Fais semblant de tomber dans un trou invisible !","Chante l'alphabet à l'envers !",
+"Fais un cri d'alarme ridicule !","Mime que tu es un chef cuisinier en train de préparer un plat bizarre !","Fais une pose comme si tu étais sur une couverture de magazine !","Fais un compliment exagéré à ton reflet !","Fais semblant de nager sur la terre ferme !",
+"Fais une danse de la pluie imaginaire !","Imite le son d'une voiture qui tombe en panne !","Fais semblant de parler avec un fantôme !","Mime que tu es un DJ célèbre !","Fais une pause dramatique après chaque phrase !","Fais semblant de lancer un sort magique !",
+"Raconte une mini-histoire en utilisant des sons bizarres !","Fais semblant de te battre avec un adversaire invisible !","Fais un bruit de pluie avec ta bouche !","Mime que tu es un oiseau en train de voler !","Fais une danse de robot lente !","Fais un cri de guerre ridicule !",
+"Mime que tu es un ninja et esquive des attaques imaginaires !","Fais une imitation d'un professeur en colère !","Fais semblant de jouer du piano invisible !","Chante une chanson en remplaçant les noms par des fruits !","Fais semblant de parler à un micro invisible !","Fais un compliment exagéré à un objet dans la pièce !",
+"Fais semblant de peindre une œuvre d'art invisible !","Mime que tu es en train de marcher sur un fil imaginaire !","Fais un bruit de vent avec ta bouche !","Fais semblant de faire du surf sur la terre ferme !","Raconte une blague courte en chuchotant !","Fais semblant de manger un plat invisible !",
+"Fais une pose de mannequin pendant 10 secondes !","Mime que tu es un explorateur dans la jungle !","Fais semblant de faire du yoga impossible !","Fais un bruit de sirène ridicule !","Fais semblant de parler à un alien !","Mime que tu es une célébrité sur scène !",
+"Fais un cri d'animal chaque fois que tu bouges !","Raconte une histoire courte avec seulement des rimes !","Fais une danse ridicule en tournant sur toi-même !","Mime que tu es un pirate et cherche un trésor !","Fais semblant de jouer à un sport inventé !","Fais un bruit de moteur bizarre avec ta bouche !",
+"Fais une pose dramatique comme dans un film romantique !","Fais semblant de voler comme un super-héros !","Raconte une blague mais en parlant à l'envers !","Fais une danse comme si tu étais sur une planète étrangère !","Mime que tu es un professeur qui explique des maths étranges !","Fais semblant de jongler avec des objets invisibles !",
+"Fais un bruit de robot avec ta voix !","Raconte une mini-histoire avec des sons uniquement !","Mime que tu es un explorateur sous-marin !","Fais semblant de grimper une montagne invisible !","Fais un compliment bizarre à une plante !","Fais une danse de victoire sur une chanson imaginaire !",
+"Mime que tu conduis une voiture volante !","Fais un bruit de tambour avec tes mains !","Fais semblant de prendre des photos comme un paparazzi !","Raconte une blague courte avec un cri final !","Mime que tu es un animal en danger !","Fais une pose de combat de karaté !",
+"Fais semblant de pêcher un poisson invisible !","Fais un bruit d’explosion avec ta bouche !","Mime que tu es un astronaute sur Mars !","Fais une danse de robot rapide !","Fais semblant de voler un objet invisible !","Raconte une mini-histoire drôle sur toi-même !",
+"Mime que tu es un chevalier et combats un dragon !","Fais un bruit de cloche avec ta bouche !","Fais semblant de peindre un mur invisible !","Fais une pose comme si tu étais sur un podium !","Fais semblant de faire de la magie avec une baguette invisible !","Raconte une blague courte mais avec une voix de bébé !",
+"Mime que tu es un super-héros maladroit !","Fais un bruit de pluie avec tes mains !","Fais semblant de nager dans le ciel !","Fais une danse étrange avec des sauts !","Mime que tu es un pirate qui trouve un trésor !","Fais semblant de sauter sur un trampoline invisible !",
+"Fais un bruit de moteur de fusée !","Raconte une blague courte et dramatique !","Mime que tu es un animal sauvage dans la jungle !","Fais une danse comme si tu étais sur un nuage !","Fais semblant de cuisiner une pizza invisible !","Fais un bruit de tambour de guerre !",
+"Mime que tu es un explorateur dans le désert !","Fais une pose de super-héros héroïque !","Fais semblant de lancer un sort invisible !","Raconte une mini-histoire drôle avec des gestes !","Mime que tu es un chanteur célèbre !","Fais un bruit bizarre avec ta bouche et tes mains !",
+"Fais semblant de faire de la boxe contre un ennemi invisible !","Fais une danse comme si tu étais sur une planète lointaine !","Mime que tu es un chevalier dans un tournoi !","Fais un bruit d’explosion de bombe !","Fais semblant de grimper une corde invisible !","Fais une pose dramatique comme dans un film !",
+"Fais semblant de prendre un selfie avec un objet invisible !","Raconte une blague courte et rapide !","Mime que tu es un astronaute en mission !","Fais une danse ridicule mais stylée !","Fais semblant de jouer d’un instrument invisible !","Fais un bruit de sirène de police !",
+"Mime que tu es un explorateur qui découvre un trésor !","Fais une pose étrange comme un mannequin !","Fais semblant de lancer un ballon invisible !","Raconte une blague courte mais avec des gestes dramatiques !","Mime que tu es un super-héros et sauves un chat invisible !","Fais un bruit d’orage avec tes mains et ta bouche !",
+"Fais semblant de voler dans le ciel !","Fais une danse bizarre mais amusante !","Mime que tu es un magicien et fais disparaître un objet invisible !","Fais un bruit de moteur de voiture !","Fais semblant de jongler avec des fruits invisibles !","Raconte une mini-histoire comique avec des gestes !",
+"Mime que tu es un pirate et combats un ennemi invisible !","Fais une pose de danseur célèbre !","Fais semblant de sauter dans une piscine invisible !","Fais un bruit étrange comme un extraterrestre !","Mime que tu es un chevalier et protège un trésor !","Fais une danse ridicule sur une chanson imaginaire !",
+"Fais semblant de préparer un repas magique !","Raconte une blague courte et loufoque !","Mime que tu es un astronaute et marche sur Mars !","Fais un bruit de tambour magique !","Fais semblant de courir après un objet invisible !","Fais une pose de super-héros dramatique !",
+"Mime que tu es un magicien et transforme un objet invisible !","Fais un bruit de vent avec ta bouche !","Fais semblant de voler avec des ailes invisibles !","Fais une danse drôle avec des mouvements bizarres !"
+];
+
+let joueurs = [];
+let tourIndex = 0;
+
+const startBtn = document.getElementById("startBtn");
+const de = document.getElementById("de");
+const joueurDiv = document.getElementById("joueur");
+const defiDiv = document.getElementById("defi");
+const joueursInput = document.getElementById("joueursInput");
+
+startBtn.addEventListener("click", () => {
+    const input = joueursInput.value.trim();
+    if (!input) { alert("Entrez au moins un prénom !"); return; }
+    joueurs = input.split(",").map(p => p.trim()).filter(p => p);
+    if (joueurs.length === 0) { alert("Prénoms invalides !"); return; }
+    tourIndex = 0;
+    joueurDiv.textContent = `C'est le tour de ${joueurs[tourIndex]} !`;
+    defiDiv.textContent = "";
+});
+
+de.addEventListener("click", () => {
+    if (joueurs.length === 0) { alert("Commencez le jeu d'abord !"); return; }
+    const joueurActuel = joueurs[tourIndex];
+    let tour = 0;
+    const animation = setInterval(() => {
+        de.textContent = "🎲" + Math.floor(Math.random() * 6 + 1);
+        tour++;
+        if (tour > 10) {
+            clearInterval(animation);
+            const resultat = Math.floor(Math.random() * defis.length);
+            de.textContent = "🎲";
+            defiDiv.textContent = `Défi pour ${joueurActuel} : ${defis[resultat]}`;
+            tourIndex = (tourIndex + 1) % joueurs.length;
+            joueurDiv.textContent = `C'est le tour de ${joueurs[tourIndex]} !`;
+        }
+    }, 100);
+});
+</script>
+</body>
+</html>
